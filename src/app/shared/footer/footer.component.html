@@ -1,0 +1,78 @@
+<footer class="footer">
+  <div class="footer-container">
+    <div class="footer-grid">
+      <!-- Brand -->
+      <div class="footer-brand">
+        <div class="footer-logo">
+          <span>🛍️</span>
+          <span class="brand-name">ShopEase</span>
+        </div>
+        <p>Everything you need, just a click away. Shop quality products from top brands at the best prices.</p>
+        <div class="social-links">
+          <a href="#" class="social-link" title="Facebook">📘</a>
+          <a href="#" class="social-link" title="Instagram">📸</a>
+          <a href="#" class="social-link" title="Twitter">🐦</a>
+          <a href="#" class="social-link" title="YouTube">▶️</a>
+        </div>
+      </div>
+
+      <!-- Quick Links -->
+      <div class="footer-col">
+        <h4>Quick Links</h4>
+        <ul>
+          <li><a routerLink="/">Home</a></li>
+          <li><a routerLink="/products">Products</a></li>
+          <li><a routerLink="/orders">My Orders</a></li>
+          <li><a routerLink="/about">About Us</a></li>
+          <li><a routerLink="/contact">Contact</a></li>
+        </ul>
+      </div>
+
+      <!-- Categories -->
+      <div class="footer-col">
+        <h4>Categories</h4>
+        <ul>
+          <li><a routerLink="/products" [queryParams]="{category:'Electronics'}">Electronics</a></li>
+          <li><a routerLink="/products" [queryParams]="{category:'Fashion'}">Fashion</a></li>
+          <li><a routerLink="/products" [queryParams]="{category:'Beauty'}">Beauty</a></li>
+          <li><a routerLink="/products" [queryParams]="{category:'Home & Kitchen'}">Home & Kitchen</a></li>
+          <li><a routerLink="/products" [queryParams]="{category:'Sports'}">Sports</a></li>
+          <li><a routerLink="/products" [queryParams]="{category:'Accessories'}">Accessories</a></li>
+        </ul>
+      </div>
+
+      <!-- Customer Service -->
+      <div class="footer-col">
+        <h4>Customer Service</h4>
+        <ul>
+          <li><a routerLink="/contact">Help Centre</a></li>
+          <li><a routerLink="/orders">Track Order</a></li>
+          <li><a routerLink="/">Returns & Refunds</a></li>
+          <li><a routerLink="/">Shipping Info</a></li>
+          <li><a routerLink="/">Privacy Policy</a></li>
+        </ul>
+      </div>
+
+      <!-- Contact Info -->
+      <div class="footer-col">
+        <h4>Contact Us</h4>
+        <ul class="contact-list">
+          <li>📍 123 MG Road, Bangalore, Karnataka 560001</li>
+          <li>📧 support@shopease.in</li>
+          <li>📞 +91 98765 43210</li>
+          <li>🕐 Mon–Sat: 9 AM – 6 PM</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <p>© {{ year }} ShopEase. All rights reserved. Made with ❤️ in India.</p>
+      <div class="payment-icons">
+        <span class="pay-icon">💳</span>
+        <span class="pay-icon">🏦</span>
+        <span class="pay-icon">📱</span>
+        <span class="pay-icon">💰</span>
+      </div>
+    </div>
+  </div>
+</footer>

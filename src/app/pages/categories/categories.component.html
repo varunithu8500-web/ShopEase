@@ -1,0 +1,20 @@
+<div class="categories-page">
+  <div class="container">
+    <div class="page-header">
+      <h1>All <span class="gradient-text">Categories</span></h1>
+      <p>Browse our wide range of product categories</p>
+    </div>
+    <div class="cat-page-grid">
+      <div class="cat-page-card" *ngFor="let cat of categories"
+           (click)="navigate(cat.name)"
+           [style.borderColor]="cat.color + '40'">
+        <div class="cat-page-icon" [style.background]="cat.bg">{{ cat.icon }}</div>
+        <div class="cat-page-info">
+          <h3 [style.color]="cat.color">{{ cat.name }}</h3>
+          <p>{{ cat.count }} Products</p>
+        </div>
+        <span class="material-icons cat-arrow" [style.color]="cat.color">arrow_forward_ios</span>
+      </div>
+    </div>
+  </div>
+</div>

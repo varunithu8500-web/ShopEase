@@ -1,0 +1,69 @@
+<div class="orders-page">
+  <div class="container">
+    <h1 class="page-title">My <span class="gradient-text">Orders</span></h1>
+
+    <!-- No Orders -->
+    <div class="empty-orders" *ngIf="orders.length === 0">
+      <div class="empty-icon">📋</div>
+      <h2>No orders yet</h2>
+      <p>You haven't placed any orders. Start shopping to see your orders here!</p>
+      <a routerLink="/products" class="btn-primary">Shop Now</a>
+    </div>
+
+    <!-- Order List -->
+    <div class="orders-list" *ngIf="orders.length > 0">
+      <div class="order-card" *ngFor="let order of orders">
+        <!-- Order Header -->
+        <div class="order-header" (click)="toggleExpand(order.id)">
+          <div class="order-meta">
+            <div class="order-id">{{ order.id }}</div>
+            <div class="order-date">{{ order.date | date:'dd MMM yyyy' }}</div>
+          </div>
+          <div class="order-items-preview">
+            <img *ngFor="let item of order.items | slice:0:3"
+                 [src]="item.product.image"
+                 [alt]="item.product.name"
+                 onerror="this.src='https://via.placeholder.com/40?text=P'"
+                 class="preview-img">
+            <span *ngIf="order.items.length > 3" class="more-items">+{{ order.items.length - 3 }}</span>
+          </div>
+          <div class="order-total">{{ order.total | currency:'INR':'symbol':'1.0-0' }}</div>
+          <div class="order-status-badge" [ngClass]="getStatusClass(order.status)">
+            {{ order.status }}
+          </div>
+          <span class="material-icons expand-icon">
+            {{ expandedOrderId === order.id ? 'expand_less' : 'expand_more' }}
+          </span>
+        </div>
+
+        <!-- Expanded Detail -->
+        <div class="order-detail" *ngIf="expandedOrderId === order.id">
+          <div class="detail-items">
+            <div class="detail-item" *ngFor="let item of order.items">
+              <img [src]="item.product.image" [alt]="item.product.name"
+                   onerror="this.src='https://via.placeholder.com/60?text=P'">
+              <div class="di-info">
+                <p>{{ item.product.name }}</p>
+                <span>{{ item.product.category }}</span>
+              </div>
+              <div class="di-right">
+                <span>Qty: {{ item.quantity }}</span>
+                <span>{{ item.product.price * item.quantity | currency:'INR':'symbol':'1.0-0' }}</span>
+              </div>
+            </div>
+          </div>
+          <div class="detail-footer">
+            <div class="detail-address">
+              <strong>Delivery to:</strong>
+              <p>{{ order.deliveryAddress.address }}, {{ order.deliveryAddress.city }},
+                 {{ order.deliveryAddress.state }} - {{ order.deliveryAddress.pincode }}</p>
+            </div>
+            <div class="detail-payment">
+              <strong>Payment:</strong> {{ order.paymentMethod }}
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

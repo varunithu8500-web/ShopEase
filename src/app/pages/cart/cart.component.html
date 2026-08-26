@@ -1,0 +1,122 @@
+<!-- Toast -->
+<div class="toast" [class.show]="toastVisible">
+  <span class="material-icons">{{ toastMessage.includes('removed') ? 'remove_circle' : 'check_circle' }}</span>
+  {{ toastMessage }}
+</div>
+
+<div class="cart-page">
+  <div class="container">
+    <h1 class="page-title">Shopping <span class="gradient-text">Cart</span></h1>
+
+    <ng-container *ngIf="(cart$ | async) as items">
+      <!-- Cart Has Items -->
+      <div class="cart-layout" *ngIf="items.length > 0; else emptyCart">
+        <!-- Cart Items -->
+        <div class="cart-items">
+          <div class="cart-header-row">
+            <span>Product</span>
+            <span>Price</span>
+            <span>Quantity</span>
+            <span>Subtotal</span>
+            <span></span>
+          </div>
+
+          <div class="cart-item" *ngFor="let item of items">
+            <div class="item-product">
+              <img [src]="item.product.image" [alt]="item.product.name"
+                   onerror="this.src='https://via.placeholder.com/80x80?text=P'">
+              <div class="item-info">
+                <h4>{{ item.product.name }}</h4>
+                <span class="item-cat">{{ item.product.category }}</span>
+                <span class="item-stock" *ngIf="item.product.stock <= 5 && item.product.stock > 0">
+                  Only {{ item.product.stock }} left!
+                </span>
+              </div>
+            </div>
+            <div class="item-price">
+              {{ item.product.price | currency:'INR':'symbol':'1.0-0' }}
+            </div>
+            <div class="item-qty">
+              <button class="qty-btn" (click)="decrement(item)" [disabled]="item.quantity <= 1">−</button>
+              <span class="qty-num">{{ item.quantity }}</span>
+              <button class="qty-btn" (click)="increment(item)"
+                      [disabled]="item.quantity >= item.product.stock">+</button>
+            </div>
+            <div class="item-subtotal">
+              {{ item.product.price * item.quantity | currency:'INR':'symbol':'1.0-0' }}
+            </div>
+            <button class="remove-btn" (click)="remove(item)" title="Remove">
+              <span class="material-icons">delete_outline</span>
+            </button>
+          </div>
+
+          <!-- Clear Cart -->
+          <div class="cart-actions-row">
+            <a routerLink="/products" class="btn-continue">
+              <span class="material-icons">arrow_back</span> Continue Shopping
+            </a>
+            <button class="btn-clear" (click)="showClearConfirm = true">
+              <span class="material-icons">delete_sweep</span> Clear Cart
+            </button>
+          </div>
+
+          <!-- Confirm Clear Dialog -->
+          <div class="confirm-overlay" *ngIf="showClearConfirm">
+            <div class="confirm-box">
+              <h3>Clear Cart?</h3>
+              <p>Are you sure you want to remove all items from your cart?</p>
+              <div class="confirm-btns">
+                <button class="btn-cancel" (click)="showClearConfirm = false">Cancel</button>
+                <button class="btn-confirm-clear" (click)="clearCart()">Yes, Clear</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Order Summary -->
+        <div class="order-summary">
+          <h3>Order Summary</h3>
+          <div class="summary-row">
+            <span>Subtotal ({{ items.length }} item{{ items.length > 1 ? 's' : '' }})</span>
+            <span>{{ cartService.getSubtotal() | currency:'INR':'symbol':'1.0-0' }}</span>
+          </div>
+          <div class="summary-row discount-row">
+            <span>Discount</span>
+            <span class="discount-amt">−{{ cartService.getTotalDiscount() | currency:'INR':'symbol':'1.0-0' }}</span>
+          </div>
+          <div class="summary-row">
+            <span>Delivery Charge</span>
+            <span [class.free]="cartService.getDeliveryCharge() === 0">
+              {{ cartService.getDeliveryCharge() === 0 ? 'FREE' : (cartService.getDeliveryCharge() | currency:'INR':'symbol':'1.0-0') }}
+            </span>
+          </div>
+          <div class="summary-divider"></div>
+          <div class="summary-row total-row">
+            <strong>Total</strong>
+            <strong>{{ cartService.getTotal() | currency:'INR':'symbol':'1.0-0' }}</strong>
+          </div>
+          <div class="free-shipping-note" *ngIf="cartService.getDeliveryCharge() > 0">
+            Add {{ (500 - cartService.getSubtotal()) | currency:'INR':'symbol':'1.0-0' }} more for FREE delivery!
+          </div>
+          <button class="btn-checkout" (click)="checkout()">
+            <span class="material-icons">payment</span>
+            Proceed to Checkout
+          </button>
+          <div class="secure-badge">
+            <span class="material-icons">lock</span> Secure &amp; Encrypted Checkout
+          </div>
+        </div>
+      </div>
+
+      <!-- Empty Cart -->
+      <ng-template #emptyCart>
+        <div class="empty-cart">
+          <div class="empty-icon">🛒</div>
+          <h2>Your cart is empty!</h2>
+          <p>Looks like you haven't added anything to your cart yet. Start exploring our products.</p>
+          <a routerLink="/products" class="btn-primary">Start Shopping</a>
+        </div>
+      </ng-template>
+    </ng-container>
+  </div>
+</div>

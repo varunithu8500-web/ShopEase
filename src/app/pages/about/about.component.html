@@ -1,0 +1,77 @@
+<div class="about-page">
+  <!-- Hero -->
+  <section class="about-hero">
+    <div class="container">
+      <span class="section-tag">Our Story</span>
+      <h1>About <span class="gradient-text">ShopEase</span></h1>
+      <p class="hero-sub">We started with a simple idea — shopping should be easy, joyful, and accessible to everyone across India.</p>
+    </div>
+  </section>
+
+  <!-- Stats -->
+  <section class="stats-section">
+    <div class="container">
+      <div class="stats-grid">
+        <div class="stat-card" *ngFor="let s of stats">
+          <div class="stat-value">{{ s.value }}</div>
+          <div class="stat-label">{{ s.label }}</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Mission -->
+  <section class="mission-section section">
+    <div class="container">
+      <div class="mission-layout">
+        <div class="mission-text">
+          <h2>Our <span class="gradient-text">Mission</span></h2>
+          <p>At ShopEase, our mission is to connect customers with quality products at fair prices while delivering an exceptional shopping experience. We believe everyone deserves access to great products without hassle.</p>
+          <p>We carefully curate our product catalogue to ensure quality, authenticity, and value for money. With our customer-first approach, we strive to make every shopping experience delightful.</p>
+        </div>
+        <div class="mission-visual">
+          <div class="mission-icon-grid">
+            <div class="mission-icon-card">🛍️<span>Shopping</span></div>
+            <div class="mission-icon-card">🚚<span>Fast Delivery</span></div>
+            <div class="mission-icon-card">💎<span>Quality</span></div>
+            <div class="mission-icon-card">🔒<span>Secure</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Values -->
+  <section class="values-section section">
+    <div class="container">
+      <div class="section-header">
+        <h2>Our <span class="gradient-text">Values</span></h2>
+        <p>The principles that guide everything we do</p>
+      </div>
+      <div class="values-grid">
+        <div class="value-card" *ngFor="let v of values">
+          <div class="value-icon">{{ v.icon }}</div>
+          <h3>{{ v.title }}</h3>
+          <p>{{ v.desc }}</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Team -->
+  <section class="team-section section">
+    <div class="container">
+      <div class="section-header">
+        <h2>Meet the <span class="gradient-text">Team</span></h2>
+        <p>The people behind ShopEase</p>
+      </div>
+      <div class="team-grid">
+        <div class="team-card" *ngFor="let member of team">
+          <div class="team-avatar">{{ member.emoji }}</div>
+          <h3>{{ member.name }}</h3>
+          <p>{{ member.role }}</p>
+        </div>
+      </div>
+    </div>
+  </section>
+</div>

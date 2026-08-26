@@ -1,0 +1,82 @@
+<div class="confirmation-page" *ngIf="order">
+  <div class="container">
+    <!-- Success Header -->
+    <div class="success-header">
+      <div class="success-animation">🎉</div>
+      <h1>Order Placed Successfully!</h1>
+      <p>Thank you, <strong>{{ order.customer.fullName }}</strong>! Your order has been confirmed.</p>
+      <div class="order-id-badge">Order ID: <strong>{{ order.id }}</strong></div>
+    </div>
+
+    <!-- Progress Tracker -->
+    <div class="progress-tracker">
+      <div class="progress-step" *ngFor="let step of progressSteps; let last = last">
+        <div class="step-circle" [class.done]="step.done" [class.current]="step.done">
+          {{ step.icon }}
+        </div>
+        <span class="step-label" [class.done]="step.done">{{ step.label }}</span>
+        <div class="step-connector" *ngIf="!last" [class.done]="step.done"></div>
+      </div>
+    </div>
+
+    <div class="confirmation-grid">
+      <!-- Order Items -->
+      <div class="conf-card">
+        <h3><span class="material-icons">shopping_bag</span> Ordered Items</h3>
+        <div class="conf-item" *ngFor="let item of order.items">
+          <img [src]="item.product.image" [alt]="item.product.name"
+               onerror="this.src='https://via.placeholder.com/60?text=P'">
+          <div class="ci-info">
+            <p>{{ item.product.name }}</p>
+            <span>Qty: {{ item.quantity }} × {{ item.product.price | currency:'INR':'symbol':'1.0-0' }}</span>
+          </div>
+          <span class="ci-total">{{ item.product.price * item.quantity | currency:'INR':'symbol':'1.0-0' }}</span>
+        </div>
+        <div class="conf-totals">
+          <div class="ct-row"><span>Subtotal</span><span>{{ order.subtotal | currency:'INR':'symbol':'1.0-0' }}</span></div>
+          <div class="ct-row green"><span>Discount</span><span>−{{ order.discount | currency:'INR':'symbol':'1.0-0' }}</span></div>
+          <div class="ct-row"><span>Delivery</span><span>{{ order.deliveryCharge === 0 ? 'FREE' : (order.deliveryCharge | currency:'INR':'symbol':'1.0-0') }}</span></div>
+          <div class="ct-divider"></div>
+          <div class="ct-row bold"><strong>Total Paid</strong><strong>{{ order.total | currency:'INR':'symbol':'1.0-0' }}</strong></div>
+        </div>
+      </div>
+
+      <!-- Order Details -->
+      <div class="conf-side">
+        <!-- Customer Info -->
+        <div class="conf-card">
+          <h3><span class="material-icons">person</span> Customer Details</h3>
+          <p><strong>Name:</strong> {{ order.customer.fullName }}</p>
+          <p><strong>Email:</strong> {{ order.customer.email }}</p>
+          <p><strong>Phone:</strong> {{ order.customer.phone }}</p>
+        </div>
+
+        <!-- Delivery Address -->
+        <div class="conf-card">
+          <h3><span class="material-icons">location_on</span> Delivery Address</h3>
+          <p>{{ order.deliveryAddress.address }}</p>
+          <p>{{ order.deliveryAddress.city }}, {{ order.deliveryAddress.state }} – {{ order.deliveryAddress.pincode }}</p>
+        </div>
+
+        <!-- Payment & Delivery -->
+        <div class="conf-card">
+          <h3><span class="material-icons">info</span> Order Info</h3>
+          <p><strong>Payment:</strong> {{ order.paymentMethod }}</p>
+          <p><strong>Order Date:</strong> {{ order.date | date:'dd MMM yyyy, h:mm a' }}</p>
+          <p><strong>Est. Delivery:</strong> {{ order.estimatedDelivery | date:'dd MMM yyyy' }}</p>
+          <div class="status-badge status-processing">{{ order.status }}</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Action Buttons -->
+    <div class="conf-actions">
+      <a routerLink="/" class="btn-secondary">
+        <span class="material-icons">home</span> Continue Shopping
+      </a>
+      <a routerLink="/orders" class="btn-primary">
+        <span class="material-icons">receipt_long</span> View My Orders
+      </a>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,64 @@
+<!-- Toast -->
+<div class="toast" [class.show]="toastVisible">
+  <span class="material-icons">check_circle</span> {{ toastMessage }}
+</div>
+
+<div class="products-page">
+  <div class="container">
+    <!-- Page Header -->
+    <div class="page-header">
+      <h1>All <span class="gradient-text">Products</span></h1>
+      <p>{{ filteredProducts.length }} products found</p>
+    </div>
+
+    <!-- Search + Sort Bar -->
+    <div class="filter-bar">
+      <div class="search-box">
+        <span class="material-icons">search</span>
+        <input type="text" placeholder="Search products..."
+               [(ngModel)]="searchQuery"
+               (input)="onSearch()"
+               id="product-search">
+        <button *ngIf="searchQuery" (click)="searchQuery=''; onSearch()" class="clear-btn">
+          <span class="material-icons">close</span>
+        </button>
+      </div>
+      <select [(ngModel)]="sortBy" (change)="onSortChange()" class="sort-select" id="sort-select">
+        <option value="default">Sort: Default</option>
+        <option value="price-asc">Price: Low to High</option>
+        <option value="price-desc">Price: High to Low</option>
+        <option value="rating">Top Rated</option>
+        <option value="name">Name A–Z</option>
+      </select>
+    </div>
+
+    <!-- Category Filter -->
+    <div class="category-filters">
+      <button *ngFor="let cat of categories"
+              class="cat-filter-btn"
+              [class.active]="selectedCategory === cat"
+              (click)="selectCategory(cat)">
+        {{ cat }}
+      </button>
+    </div>
+
+    <!-- Product Grid -->
+    <div class="products-grid" *ngIf="filteredProducts.length > 0">
+      <app-product-card
+        *ngFor="let product of filteredProducts"
+        [product]="product"
+        (addedToCart)="onAddedToCart($event)">
+      </app-product-card>
+    </div>
+
+    <!-- Empty State -->
+    <div class="empty-state" *ngIf="filteredProducts.length === 0">
+      <div class="empty-icon">🔍</div>
+      <h3>No products found</h3>
+      <p>Try adjusting your search or filter to find what you're looking for.</p>
+      <button class="btn-primary" (click)="selectedCategory='All'; searchQuery=''; applyFilters()">
+        Clear Filters
+      </button>
+    </div>
+  </div>
+</div>

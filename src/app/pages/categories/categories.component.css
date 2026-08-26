@@ -1,0 +1,18 @@
+.categories-page { padding-bottom: 60px; }
+.cat-page-grid { display: flex; flex-direction: column; gap: 12px; }
+.cat-page-card {
+  display: flex; align-items: center; gap: 20px;
+  background: white; border-radius: 16px; padding: 20px 24px;
+  border: 2px solid transparent; cursor: pointer;
+  transition: all var(--transition); box-shadow: var(--shadow-sm);
+}
+.cat-page-card:hover { transform: translateX(6px); box-shadow: var(--shadow-md); }
+.cat-page-icon {
+  width: 60px; height: 60px; border-radius: 16px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 28px; flex-shrink: 0;
+}
+.cat-page-info { flex: 1; }
+.cat-page-info h3 { font-size: 18px; font-weight: 700; margin-bottom: 4px; }
+.cat-page-info p { font-size: 14px; color: var(--text-muted); }
+.cat-arrow { font-size: 20px !important; }

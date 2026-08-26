@@ -1,0 +1,55 @@
+<div class="product-card" (click)="onViewDetails()">
+  <!-- Feature Badge -->
+  <div class="card-badge" *ngIf="product.badge">{{ product.badge }}</div>
+
+  <!-- Discount Badge -->
+  <div class="discount-badge" *ngIf="product.discount > 0">
+    -{{ product.discount }}%
+  </div>
+
+  <!-- Product Image -->
+  <div class="card-image">
+    <img [src]="product.image" [alt]="product.name" loading="lazy"
+         onerror="this.src='https://via.placeholder.com/300x300/f0f0f0/666?text=Product'">
+  </div>
+
+  <!-- Card Body -->
+  <div class="card-body">
+    <span class="card-category">{{ product.category | uppercase }}</span>
+    <h3 class="card-title">{{ product.name }}</h3>
+
+    <!-- Star Rating -->
+    <div class="card-rating">
+      <div class="stars">
+        <span *ngFor="let cls of getStarClasses(product.rating)"
+              class="star" [ngClass]="cls">★</span>
+      </div>
+      <span class="rating-val">{{ product.rating }}</span>
+      <span class="rating-count">({{ product.reviewCount }})</span>
+    </div>
+
+    <!-- Price -->
+    <div class="card-price">
+      <span class="current-price">{{ product.price | currency:'INR':'symbol':'1.0-0' }}</span>
+      <span class="original-price" *ngIf="product.discount > 0">
+        {{ product.originalPrice | currency:'INR':'symbol':'1.0-0' }}
+      </span>
+    </div>
+
+    <!-- Actions -->
+    <div class="card-actions" (click)="$event.stopPropagation()">
+      <button class="btn-add-cart"
+              [class.added]="addingToCart"
+              (click)="onAddToCart($event)"
+              [disabled]="product.stock === 0 || addingToCart">
+        <span class="material-icons">{{ addingToCart ? 'check' : 'add_shopping_cart' }}</span>
+        {{ addingToCart ? 'Added!' : 'Add to Cart' }}
+      </button>
+      <button class="btn-view" (click)="onViewDetails()" title="View Details">
+        <span class="material-icons">visibility</span>
+      </button>
+    </div>
+
+    <div class="out-of-stock" *ngIf="product.stock === 0">Out of Stock</div>
+  </div>
+</div>

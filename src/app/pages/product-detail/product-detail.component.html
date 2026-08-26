@@ -1,0 +1,121 @@
+<!-- Toast -->
+<div class="toast" [class.show]="toastVisible">
+  <span class="material-icons">check_circle</span> {{ toastMessage }}
+</div>
+
+<div class="detail-page" *ngIf="product; else notFound">
+  <div class="container">
+    <!-- Breadcrumb -->
+    <div class="breadcrumb">
+      <a routerLink="/">Home</a> /
+      <a routerLink="/products">Products</a> /
+      <span>{{ product.name | slice:0:30 }}...</span>
+    </div>
+
+    <!-- Product Layout -->
+    <div class="product-layout">
+      <!-- Left: Image -->
+      <div class="product-image-section">
+        <div class="main-image">
+          <div class="discount-tag" *ngIf="product.discount > 0">-{{ product.discount }}%</div>
+          <img [src]="product.image" [alt]="product.name"
+               onerror="this.src='https://via.placeholder.com/500x500?text=Product'">
+        </div>
+        <div class="badge-row" *ngIf="product.badge">
+          <span class="product-badge">{{ product.badge }}</span>
+        </div>
+      </div>
+
+      <!-- Right: Info -->
+      <div class="product-info">
+        <span class="detail-category">{{ product.category | uppercase }}</span>
+        <h1>{{ product.name }}</h1>
+
+        <!-- Rating -->
+        <div class="detail-rating">
+          <div class="stars">
+            <span *ngFor="let cls of getStarClasses(product.rating)"
+                  class="star" [ngClass]="cls">★</span>
+          </div>
+          <span class="rating-num">{{ product.rating }}</span>
+          <span class="rating-count">({{ product.reviewCount }} reviews)</span>
+        </div>
+
+        <!-- Price -->
+        <div class="detail-price">
+          <span class="big-price">{{ product.price | currency:'INR':'symbol':'1.0-0' }}</span>
+          <span class="old-price" *ngIf="product.discount > 0">
+            {{ product.originalPrice | currency:'INR':'symbol':'1.0-0' }}
+          </span>
+          <span class="savings" *ngIf="product.discount > 0">
+            You save {{ (product.originalPrice - product.price) | currency:'INR':'symbol':'1.0-0' }}
+          </span>
+        </div>
+
+        <!-- Description -->
+        <p class="detail-desc">{{ product.description }}</p>
+
+        <!-- Stock -->
+        <div class="stock-info">
+          <span class="material-icons in-stock" *ngIf="product.stock > 0">check_circle</span>
+          <span class="material-icons out-stock" *ngIf="product.stock === 0">cancel</span>
+          <span *ngIf="product.stock > 5">In Stock ({{ product.stock }} available)</span>
+          <span *ngIf="product.stock > 0 && product.stock <= 5" class="low-stock">
+            Only {{ product.stock }} left — Order soon!
+          </span>
+          <span *ngIf="product.stock === 0" class="no-stock">Out of Stock</span>
+        </div>
+
+        <!-- Quantity -->
+        <div class="qty-section" *ngIf="product.stock > 0">
+          <label>Quantity:</label>
+          <div class="qty-control">
+            <button (click)="decrementQty()" [disabled]="quantity <= 1">−</button>
+            <span>{{ quantity }}</span>
+            <button (click)="incrementQty()" [disabled]="quantity >= product.stock">+</button>
+          </div>
+        </div>
+
+        <!-- Action Buttons -->
+        <div class="detail-actions" *ngIf="product.stock > 0">
+          <button class="btn-add-cart-lg"
+                  [class.added]="addingToCart"
+                  (click)="addToCart()">
+            <span class="material-icons">{{ addingToCart ? 'check' : 'add_shopping_cart' }}</span>
+            {{ addingToCart ? 'Added to Cart!' : 'Add to Cart' }}
+          </button>
+          <button class="btn-buy-now" (click)="buyNow()">
+            <span class="material-icons">flash_on</span> Buy Now
+          </button>
+        </div>
+
+        <!-- Features -->
+        <div class="mini-features">
+          <div class="mini-feat"><span>🚚</span> Free Delivery above ₹500</div>
+          <div class="mini-feat"><span>↩️</span> 7-Day Easy Returns</div>
+          <div class="mini-feat"><span>🔒</span> Secure Checkout</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Related Products -->
+    <div class="related-section" *ngIf="relatedProducts.length > 0">
+      <h2>Related <span class="gradient-text">Products</span></h2>
+      <div class="related-grid">
+        <app-product-card
+          *ngFor="let rp of relatedProducts"
+          [product]="rp"
+          (addedToCart)="onRelatedAddedToCart($event)">
+        </app-product-card>
+      </div>
+    </div>
+  </div>
+</div>
+
+<ng-template #notFound>
+  <div class="not-found-page">
+    <div class="empty-icon">😕</div>
+    <h2>Product not found</h2>
+    <a routerLink="/products" class="btn-primary">Browse Products</a>
+  </div>
+</ng-template>

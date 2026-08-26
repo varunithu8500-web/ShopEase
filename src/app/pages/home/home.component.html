@@ -1,0 +1,138 @@
+<!-- Toast Notification -->
+<div class="toast" [class.show]="toastVisible">
+  <span class="material-icons">check_circle</span>
+  {{ toastMessage }}
+</div>
+
+<!-- Hero Section -->
+<section class="hero">
+  <div class="hero-content">
+    <div class="hero-text">
+      <span class="hero-badge">🎉 New Arrivals Just Dropped!</span>
+      <h1>Discover Products<br><span class="gradient-text">You'll Love</span></h1>
+      <p>Quality products, great prices, and a simple shopping experience — all in one place.</p>
+      <div class="hero-actions">
+        <a routerLink="/products" class="btn-primary">
+          <span class="material-icons">shopping_bag</span> Shop Now
+        </a>
+        <a routerLink="/categories" class="btn-secondary">
+          Explore Categories <span class="material-icons">arrow_forward</span>
+        </a>
+      </div>
+      <div class="hero-stats">
+        <div class="stat"><strong>50K+</strong><span>Happy Customers</span></div>
+        <div class="stat-divider"></div>
+        <div class="stat"><strong>10K+</strong><span>Products</span></div>
+        <div class="stat-divider"></div>
+        <div class="stat"><strong>500+</strong><span>Brands</span></div>
+      </div>
+    </div>
+    <div class="hero-visual">
+      <div class="hero-card floating">
+        <div class="hero-emoji">🛍️</div>
+        <div class="floating-cards">
+          <div class="mini-card">
+            <span>💻</span>
+            <div>
+              <p>Headphones</p>
+              <strong>₹2,499</strong>
+            </div>
+          </div>
+          <div class="mini-card">
+            <span>⌚</span>
+            <div>
+              <p>Smart Watch</p>
+              <strong>₹4,999</strong>
+            </div>
+          </div>
+          <div class="mini-card">
+            <span>👟</span>
+            <div>
+              <p>Sneakers</p>
+              <strong>₹1,299</strong>
+            </div>
+          </div>
+        </div>
+        <div class="offer-badge">🔥 Up to 40% OFF</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Featured Categories -->
+<section class="section categories-section">
+  <div class="container">
+    <div class="section-header">
+      <h2>Shop by <span class="gradient-text">Category</span></h2>
+      <p>Find exactly what you're looking for</p>
+    </div>
+    <div class="categories-grid">
+      <div class="category-card" *ngFor="let cat of categories"
+           (click)="navigateToCategory(cat.name)"
+           [style.background]="cat.bg">
+        <div class="cat-icon" [style.background]="cat.color + '20'">
+          {{ cat.icon }}
+        </div>
+        <h3 [style.color]="cat.color">{{ cat.name }}</h3>
+        <p>{{ cat.desc }}</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Featured Products -->
+<section class="section products-section">
+  <div class="container">
+    <div class="section-header">
+      <h2>Featured <span class="gradient-text">Products</span></h2>
+      <p>Hand-picked deals just for you</p>
+      <a routerLink="/products" class="view-all">View All Products →</a>
+    </div>
+    <div class="products-grid">
+      <app-product-card
+        *ngFor="let product of featuredProducts"
+        [product]="product"
+        (addedToCart)="onAddedToCart($event)">
+      </app-product-card>
+    </div>
+  </div>
+</section>
+
+<!-- Why Shop With Us -->
+<section class="section features-section">
+  <div class="container">
+    <div class="section-header">
+      <h2>Why Shop With <span class="gradient-text">Us?</span></h2>
+    </div>
+    <div class="features-grid">
+      <div class="feature-card" *ngFor="let f of features">
+        <div class="feature-icon">{{ f.icon }}</div>
+        <h3>{{ f.title }}</h3>
+        <p>{{ f.desc }}</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Promo Banner -->
+<section class="promo-banner">
+  <div class="container">
+    <div class="promo-content">
+      <div class="promo-text">
+        <span class="promo-tag">Limited Time Offer</span>
+        <h2>☀️ Summer Sale</h2>
+        <p class="promo-sub">Up to <strong>40% Off</strong> on Electronics, Fashion & More!</p>
+        <p class="promo-desc">Don't miss out on our biggest sale of the season. Shop now before stocks run out!</p>
+        <a routerLink="/products" class="btn-promo">Shop the Sale →</a>
+      </div>
+      <div class="promo-visual">
+        <div class="promo-badges">
+          <div class="promo-badge">💻 Electronics -40%</div>
+          <div class="promo-badge">👗 Fashion -35%</div>
+          <div class="promo-badge">💄 Beauty -30%</div>
+          <div class="promo-badge">⚽ Sports -33%</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
